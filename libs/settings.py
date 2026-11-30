@@ -2,8 +2,6 @@
 from tgnLIB import *
 import binascii
 
-# NEW BUTTON
-
 ROM_ADDRESS = 0x00
 NFC_ADDRESS = 0x00
 spr = "de"
@@ -1357,12 +1355,13 @@ def webinterface_set():
 		print("Write: "+str(start_add_AAD))
 
 def clear_mqtt():
-	os.system('sudo systemctl stop mosquitto.service')
-	os.system('sudo rm /var/lib/mosquitto/mosquitto.db')
-	os.system('sudo systemctl start mosquitto.service')
-	os.system('sudo systemctl status mosquitto.service')
+	subprocess.call('sudo systemctl stop mosquitto.service', shell=True)
+	subprocess.call('sudo rm /var/lib/mosquitto/mosquitto.db', shell=True)
+	subprocess.call('sudo systemctl start mosquitto.service', shell=True)
+	subprocess.call('sudo systemctl status mosquitto.service', shell=True)
 	time.sleep(10)
-	os.system('sudo reboot')
+	subprocess.call('sudo reboot', shell=True)
+
 
 def base64_set():
 	data = input("Data:")

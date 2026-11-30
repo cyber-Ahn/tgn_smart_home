@@ -192,7 +192,7 @@ auto_time = "0"
 #---funktions---
 def ini():
 	logging_tgn("check_files","tgn_smart_home.log")
-	os.system('clear')
+	subprocess.call('clear', shell=True)
 	global spr
 	global su
 	Process(target=splash).start()
@@ -511,9 +511,9 @@ def ini():
 		pw=dataX
 		if su==1:
 			if colorSet <= 8:
-				os.system('mpg321 /home/pi/tgn_smart_home/sounds/startup.mp3 &')
+				subprocess.call('mpg321 /home/pi/tgn_smart_home/sounds/startup.mp3 &', shell=True)
 			else:
-				os.system('mpg321 /home/pi/tgn_smart_home/sounds/lcars-startup.mp3 &')
+				subprocess.call('mpg321 /home/pi/tgn_smart_home/sounds/lcars-startup.mp3 &', shell=True)
 		start_add_I = 0x68
 		index = 0 
 		ver = ""
@@ -989,10 +989,10 @@ def info_sys():
 	
 def read_infos():
 	setn = "python3 /home/pi/tgn_smart_home/libs/shelly.py 4 info"
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 	time.sleep(0.5)
 	setn = "python3 /home/pi/tgn_smart_home/libs/kasa_hs100.py 10 emeter"
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 	
 def browser_start():
 	#subprocess.call('chromium  --password-store=basic  --kiosk http://192.168.0.98:8082/vis/index.html#Start', shell=True)
@@ -1008,28 +1008,28 @@ def log_temp_hum(data_th):
 
 def sonoff_set(mod, stati):
 	setn = "python3 /home/pi/tgn_smart_home/libs/tgn_sonoff.py "+mod+" 0 "+stati+" "+get_ip()
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 def tasmota_set(mod, stati):
 	setn = "python3 /home/pi/tgn_smart_home/libs/tasmota.py "+mod+" 0 "+stati+" "+get_ip()
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 
 def sound():
 	if su==1:
 		if colorSet <= 8:
-			os.system('mpg321 /home/pi/tgn_smart_home/sounds/button.mp3 &')
+			subprocess.call('mpg321 /home/pi/tgn_smart_home/sounds/button.mp3 &', shell=True)
 		else:
-			os.system('mpg321 /home/pi/tgn_smart_home/sounds/lcars-button.mp3 &')
+			subprocess.call('mpg321 /home/pi/tgn_smart_home/sounds/lcars-button.mp3 &', shell=True)
 
 def shutdown_other():
 	cmd='ssh pi@192.168.0.90 "sudo systemctl stop minecraft"'
-	os.system(cmd)
+	subprocess.call(cmd, shell=True)
 	time.sleep(60)
 	cmd='ssh pi@192.168.0.90 "sudo shutdown -h"'
-	os.system(cmd)
+	subprocess.call(cmd, shell=True)
 	cmd='ssh pi@192.168.0.94 "sudo shutdown -h"'
-	os.system(cmd)
+	subprocess.call(cmd, shell=True)
 	cmd='ssh root@192.168.0.31 "shutdown -h now"'
-	os.system(cmd)
+	subprocess.call(cmd, shell=True)
 
 def on():
 	global son
@@ -1242,10 +1242,10 @@ def on_message(client, userdata, message):
 				tasmota_set("9", str(b9))
 			elif "p_" in buttons[8]:
 				setn = "python3 /home/pi/tgn_smart_home/libs/kasa_hs100.py 9 " + str(b9)
-				os.system(setn)
+				subprocess.call(setn, shell=True)
 			elif "y_" in buttons[8]:
 				setn = "python3 /home/pi/tgn_smart_home/libs/shelly.py 9 " + str(b9)
-				os.system(setn)
+				subprocess.call(setn, shell=True)
 			elif "z_" in buttons[8]:
 				client.publish("tgn/android/pmsg","Zigbee Plug 9",qos=0,retain=True)
 			else:
@@ -1263,10 +1263,10 @@ def on_message(client, userdata, message):
 				tasmota_set("8", str(b8))
 			elif "p_" in buttons[7]:
 				setn = "python3 /home/pi/tgn_smart_home/libs/kasa_hs100.py 8 " + str(b8)
-				os.system(setn)
+				subprocess.call(setn, shell=True)
 			elif "y_" in buttons[7]:
 				setn = "python3 /home/pi/tgn_smart_home/libs/shelly.py 8 " + str(b8)
-				os.system(setn)
+				subprocess.call(setn, shell=True)
 			elif "z_" in buttons[7]:
 				client.publish("tgn/android/pmsg","Zigbee Plug 8",qos=0,retain=True)
 			else:
@@ -1284,10 +1284,10 @@ def on_message(client, userdata, message):
 				tasmota_set("7", str(b7))
 			elif "p_" in buttons[6]:
 				setn = "python3 /home/pi/tgn_smart_home/libs/kasa_hs100.py 7 " + str(b7)
-				os.system(setn)
+				subprocess.call(setn, shell=True)
 			elif "y_" in buttons[6]:
 				setn = "python3 /home/pi/tgn_smart_home/libs/shelly.py 7 " + str(b7)
-				os.system(setn)
+				subprocess.call(setn, shell=True)
 			elif "z_" in buttons[6]:
 				client.publish("tgn/android/pmsg","Zigbee Plug 7",qos=0,retain=True)
 			else:
@@ -1305,10 +1305,10 @@ def on_message(client, userdata, message):
 				tasmota_set("6", str(b6))
 			elif "p_" in buttons[5]:
 				setn = "python3 /home/pi/tgn_smart_home/libs/kasa_hs100.py 6 " + str(b6)
-				os.system(setn)
+				subprocess.call(setn, shell=True)
 			elif "y_" in buttons[5]:
 				setn = "python3 /home/pi/tgn_smart_home/libs/shelly.py 6 " + str(b6)
-				os.system(setn)
+				subprocess.call(setn, shell=True)
 			elif "z_" in buttons[5]:
 				client.publish("tgn/android/pmsg","Zigbee Plug 6",qos=0,retain=True)
 			else:
@@ -1326,10 +1326,10 @@ def on_message(client, userdata, message):
 				tasmota_set("5", str(b5))
 			elif "p_" in buttons[4]:
 				setn = "python3 /home/pi/tgn_smart_home/libs/kasa_hs100.py 5 " + str(b5)
-				os.system(setn)
+				subprocess.call(setn, shell=True)
 			elif "y_" in buttons[4]:
 				setn = "python3 /home/pi/tgn_smart_home/libs/shelly.py 5 " + str(b5)
-				os.system(setn)
+				subprocess.call(setn, shell=True)
 			elif "z_" in buttons[4]:
 				client.publish("tgn/android/pmsg","Zigbee Plug 5",qos=0,retain=True)
 			else:
@@ -1347,10 +1347,10 @@ def on_message(client, userdata, message):
 				tasmota_set("4", str(b4))
 			elif "p_" in buttons[3]:
 				setn = "python3 /home/pi/tgn_smart_home/libs/kasa_hs100.py 4 " + str(b4)
-				os.system(setn)
+				subprocess.call(setn, shell=True)
 			elif "y_" in buttons[3]:
 				setn = "python3 /home/pi/tgn_smart_home/libs/shelly.py 4 " + str(b4)
-				os.system(setn)
+				subprocess.call(setn, shell=True)
 			elif "z_" in buttons[3]:
 				client.publish("tgn/android/pmsg","Zigbee Plug 4",qos=0,retain=True)
 			else:
@@ -1368,10 +1368,10 @@ def on_message(client, userdata, message):
 				tasmota_set("3", str(b3))
 			elif "p_" in buttons[2]:
 				setn = "python3 /home/pi/tgn_smart_home/libs/kasa_hs100.py 3 " + str(b3)
-				os.system(setn)
+				subprocess.call(setn, shell=True)
 			elif "y_" in buttons[2]:
 				setn = "python3 /home/pi/tgn_smart_home/libs/shelly.py 3 " + str(b3)
-				os.system(setn)
+				subprocess.call(setn, shell=True)
 			elif "z_" in buttons[2]:
 				client.publish("tgn/android/pmsg","Zigbee Plug 3",qos=0,retain=True)
 			else:
@@ -1389,10 +1389,10 @@ def on_message(client, userdata, message):
 				tasmota_set("2", str(b2))
 			elif "p_" in buttons[1]:
 				setn = "python3 /home/pi/tgn_smart_home/libs/kasa_hs100.py 2 " + str(b2)
-				os.system(setn)
+				subprocess.call(setn, shell=True)
 			elif "y_" in buttons[1]:
 				setn = "python3 /home/pi/tgn_smart_home/libs/shelly.py 2 " + str(b2)
-				os.system(setn)
+				subprocess.call(setn, shell=True)
 			elif "z_" in buttons[1]:
 				client.publish("tgn/android/pmsg","Zigbee Plug 2",qos=0,retain=True)
 			else:
@@ -1410,10 +1410,10 @@ def on_message(client, userdata, message):
 				tasmota_set("1", str(b1))
 			elif "p_" in buttons[0]:
 				setn = "python3 /home/pi/tgn_smart_home/libs/kasa_hs100.py 1 " + str(b1)
-				os.system(setn)
+				subprocess.call(setn, shell=True)
 			elif "y_" in buttons[0]:
 				setn = "python3 /home/pi/tgn_smart_home/libs/shelly.py 1 " + str(b1)
-				os.system(setn)
+				subprocess.call(setn, shell=True)
 			elif "z_" in buttons[0]:
 				client.publish("tgn/android/pmsg","Zigbee Plug 1",qos=0,retain=True)
 			else:
@@ -1792,5 +1792,5 @@ if colorSet == 0:
 else:
 	print("Load normal")
 	setn = "lxterminal -e python3 /home/pi/tgn_smart_home/gui.py "+str(colorSet)
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 main_prog()

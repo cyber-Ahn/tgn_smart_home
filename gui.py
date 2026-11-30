@@ -439,47 +439,47 @@ def callback19():
 def callback17():
 	setn = "lxterminal -e python3 /home/pi/tgn_smart_home/libs/settings.py rtc"
 	logging_tgn("settingsRTC","tgn_smart_home.log")
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 def callback18():
 	setn = "lxterminal -e python3 /home/pi/tgn_smart_home/libs/settings.py funk"
 	logging_tgn("settingsFUNK","tgn_smart_home.log")
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 def callback23():
 	setn = "lxterminal -e python3 /home/pi/tgn_smart_home/libs/settings.py cam"
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 def callback26():
 	setn = "lxterminal -e python3 /home/pi/tgn_smart_home/libs/settings.py weather"
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 def callback27():
 	setn = "lxterminal -e python3 /home/pi/tgn_smart_home/libs/settings.py pushb"
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 def callback35():
 	setn = "lxterminal -e python3 /home/pi/tgn_smart_home/libs/settings.py thinkspeak"
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 def callback38():
 	setn = "lxterminal -e python3 /home/pi/tgn_smart_home/libs/settings.py alarm"
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 	os.execv(sys.executable, ['python3'] + sys.argv)
 def callback42():
 	setn = "lxterminal -e python3 /home/pi/tgn_smart_home/libs/settings.py rss"
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 def callback22():
 	setn = "lxterminal -e python3 /home/pi/tgn_smart_home/libs/settings.py install_rom"
 	logging_tgn("installRom","tgn_smart_home.log")
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 def callback28():
 	setn = "lxterminal -e python3 /home/pi/tgn_smart_home/libs/settings.py save_nfc"
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 def callback29():
 	setn = "lxterminal -e python3 /home/pi/tgn_smart_home/libs/settings.py remove_nfc"
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 def callback31():
 	setn = "lxterminal -e python3 /home/pi/tgn_smart_home/libs/settings.py show_nfc"
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 def callback44():
 	setn = "lxterminal -e python3 /home/pi/tgn_smart_home/update.py"
 	logging_tgn("checkUpdate","tgn_smart_home.log")
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 	time.sleep(5)
 	os.execv(sys.executable, ['python3'] + sys.argv)
 def callback9():
@@ -671,21 +671,21 @@ def air_switch():
 def clearLOG():
 	print("Clear Logs")
 	setn = "rm -fr /home/pi/tgn_smart_home/log/sinric.log"
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 	setn = "rm -fr /home/pi/tgn_smart_home/log/sonoff.log"
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 	setn = "rm -fr /home/pi/tgn_smart_home/log/tgn_smart_home.log"
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 	setn = "rm -fr /home/pi/tgn_smart_home/log/kasa.log"
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 	setn = "rm -fr /home/pi/tgn_smart_home/log/shelly.log"
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 	setn = "rm -fr /home/pi/tgn_smart_home/log/radiator.log"
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 	setn = "rm -fr /home/pi/tgn_smart_home/log/room_data.log"
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 	setn = "rm -fr /home/pi/tgn_smart_home/log/tasmota.log"
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 def About():
 	print("TGN Smart Home "+version)
 def spt1():
@@ -726,7 +726,7 @@ def remove_var(name_b_c):
 
 def webplayer():
 	setn = "lxterminal -e python3 /home/pi/tgn_smart_home/libs/mediaplayer.py"
-	os.system(setn)
+	subprocess.call(setn, shell=True)
 
 def lcars_screen_20():
 	print("Load LCARS")
